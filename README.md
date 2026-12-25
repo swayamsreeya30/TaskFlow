@@ -196,7 +196,7 @@ Additional edge cases identified during code review include:
 - Removing an existing due date.
 - Malformed API requests.
 
-**Testing note:** The project does not currently include a dedicated automated backend test suite. Runtime verification of MongoDB Atlas also depends on successful database connectivity and network access.
+**Testing note:** The project does not currently include a dedicated automated backend test suite. The MongoDB Atlas connection was successfully established during final verification. Task data is stored in MongoDB and retrieved by the application.
 
 ## 9. AI-Assisted Development Experience – Code0
 
