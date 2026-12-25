@@ -1,64 +1,69 @@
 # TaskFlow – Task Management Application
 
-## 1. Project Description
+## 1. About the Project
 
-TaskFlow is a simple task management application developed using the MERN stack. It helps users organize and manage their daily tasks through a clean and user-friendly dashboard.
+TaskFlow is a task management application I developed using the MERN stack. The idea behind this project is to make it easier to keep track of daily work in one place.
 
-Users can create, view, update, complete, and delete tasks while managing their priorities and due dates. Task information is stored in MongoDB, allowing saved tasks to be retrieved when the application is reopened.
+Users can add tasks, update their details, set priorities and due dates, and mark tasks as completed when they are finished. They can also filter tasks to see which ones are still pending and which have been completed.
+
+The application uses MongoDB to store task information so that saved tasks can be loaded again when the application is opened.
 
 ## 2. Features
 
-- Create new tasks.
-- View all saved tasks.
-- Edit existing tasks.
+TaskFlow includes the following features:
+
+- Add new tasks with a title and description.
+- View all available tasks.
+- Edit task details.
 - Delete tasks.
 - Mark tasks as completed or reopen them.
-- Set task priority (High, Medium, Low).
-- Add task descriptions and due dates.
-- Filter tasks by All, Pending, and Completed status.
-- Display total, pending, and completed task statistics.
+- Choose a priority: High, Medium, or Low.
+- Set a due date for a task.
+- Filter tasks by All, Pending, and Completed.
+- View the total number of tasks, pending tasks, and completed tasks.
 - Store task information in MongoDB.
-- Validate user inputs and display error messages.
-- Responsive dashboard layout.
+- Display validation messages for incorrect or missing input.
+- Use the dashboard on different screen sizes.
 
 ## 3. Technologies Used
 
-| Technology | Purpose |
+| Technology | How it is used |
 |---|---|
-| React.js | Frontend user interface |
-| Node.js | Backend runtime environment |
-| Express.js | Backend REST API |
-| MongoDB Atlas | Database |
-| Mongoose | MongoDB object modelling |
-| CSS | Dashboard styling |
-| Vite | Frontend development and build tool |
-| JavaScript | Application development |
-| Git and GitHub | Version control and source code hosting |
-| Code0 | AI-assisted code review and development support |
-| VS Code | Development environment |
+| React.js | Building the frontend and dashboard |
+| JavaScript | Application functionality |
+| Node.js | Running the backend |
+| Express.js | Creating the REST API |
+| MongoDB Atlas | Storing task information |
+| Mongoose | Working with MongoDB data |
+| CSS | Styling the application |
+| Vite | Running and building the frontend |
+| Git and GitHub | Managing and hosting the project code |
+| VS Code | Writing and managing the code |
+| Code0 | Reviewing the project and identifying possible improvements |
 
-## 4. Application Architecture
+## 4. How the Application Works
 
-TaskFlow follows a client-server architecture.
+TaskFlow uses a client-server structure. The frontend and backend communicate through API requests.
 
-1. React.js provides the user interface and dashboard.
-2. The frontend sends HTTP requests to the backend.
-3. Express.js receives and handles API requests.
-4. Node.js runs the backend application.
-5. Mongoose manages communication between the backend and MongoDB.
-6. MongoDB stores task information in the database.
-7. The backend returns responses to the frontend.
-8. React updates the dashboard using the latest task information.
+Here is how the application works:
 
-### Application Workflow
+1. The user performs an action on the React dashboard, such as adding or editing a task.
+2. React sends a request to the backend.
+3. Express receives the request and processes it.
+4. Mongoose handles the database operation.
+5. MongoDB stores or retrieves the task information.
+6. The backend sends a response to the frontend.
+7. React updates the dashboard with the latest information.
+
+**Application flow:**
 
 React Frontend → Express REST API → Node.js Backend → Mongoose → MongoDB
 
-The frontend communicates with the backend through the following local API address:
+The frontend currently communicates with the backend using:
 
 `http://localhost:5000/api/tasks`
 
-**Note:** The current application does not include user authentication or separate user accounts. Tasks are stored in a shared collection.
+**Note:** This version does not have user login or separate user accounts. Tasks are stored in a shared database collection.
 
 ## 5. Project Folder Structure
 
@@ -72,8 +77,8 @@ TaskFlow/
 │   │   └── Task.js
 │   ├── routes/
 │   │   └── taskRoutes.js
-│   ├── .env                  # Local environment configuration
-│   ├── .env.example          # Environment variable template
+│   ├── .env
+│   ├── .env.example
 │   ├── package.json
 │   └── server.js
 │
@@ -96,25 +101,29 @@ TaskFlow/
 └── README.md
 ```
 
-The `.env` file contains local configuration and is excluded from Git to protect sensitive information.
+The `.env` file is used for local database configuration. It is excluded from Git so that connection details are not uploaded to the public repository. The `.env.example` file provides a template for the required settings.
 
-## 6. Installation and Setup
+## 6. How to Run the Project
 
-### Prerequisites
+### Requirements
 
-- Node.js and npm
-- MongoDB Atlas account or another MongoDB instance
-- Visual Studio Code
-- Git
+Before running the project, make sure you have:
 
-### Step 1: Clone the Repository
+- Node.js and npm installed.
+- A MongoDB Atlas account or another MongoDB instance.
+- Visual Studio Code or another code editor.
+- Git installed.
+
+### Step 1: Download the project
+
+Open PowerShell and run:
 
 ```bash
 git clone https://github.com/swayamsreeya30/TaskFlow.git
 cd TaskFlow
 ```
 
-### Step 2: Backend Setup
+### Step 2: Set up the backend
 
 Open a terminal and run:
 
@@ -123,18 +132,16 @@ cd backend
 npm install
 ```
 
-Create a `.env` file inside the backend folder and configure the required environment variables.
-
-Example:
+Create a `.env` file inside the backend folder and add your MongoDB connection details:
 
 ```env
 MONGO_URI=your_mongodb_connection_string
 PORT=5000
 ```
 
-Replace the placeholder with your own MongoDB connection string.
+Replace the example value with your actual MongoDB connection string.
 
-Make sure your MongoDB Atlas database user has the required permissions and your current IP address is allowed under Network Access.
+If you are using MongoDB Atlas, check that your database user has the required permissions and that your current IP address is allowed under Network Access.
 
 Start the backend:
 
@@ -142,11 +149,11 @@ Start the backend:
 npm run dev
 ```
 
-The backend runs on port 5000.
+The backend uses port 5000.
 
-### Step 3: Frontend Setup
+### Step 3: Set up the frontend
 
-Open a second terminal:
+Open another terminal from the main TaskFlow folder and run:
 
 ```powershell
 cd frontend
@@ -154,69 +161,68 @@ npm install
 npm run dev
 ```
 
-Vite displays a local development URL in the terminal.
+Vite will display a local URL in the terminal. Open that URL in your browser to use TaskFlow.
 
-Open that URL in your browser to access the TaskFlow dashboard.
+Keep both terminals running while using the application.
 
-**Important:** Keep both backend and frontend terminals running while using the application.
+## 7. Using TaskFlow
 
-## 7. Application Usage
-
-1. Open the TaskFlow dashboard in your browser.
-2. Enter a task title and description.
-3. Select the task priority.
-4. Choose a due date if required.
-5. Click **Add Task** to save the task.
-6. Click **Edit** to modify an existing task.
-7. Click **Complete** to mark a task as completed.
-8. Use **Reopen** to move a completed task back to Pending.
-9. Click **Delete** to remove a task after confirmation.
-10. Use the status filters to view All, Pending, or Completed tasks.
+1. Open the application in your browser.
+2. Enter a title for your task.
+3. Add a description if needed.
+4. Select a priority.
+5. Choose a due date if required.
+6. Click **Add Task**.
+7. Use **Edit** to change the task details.
+8. Select **Complete** when you finish a task.
+9. Use **Reopen** if you want to move a completed task back to Pending.
+10. Use **Delete** to remove a task.
+11. Select a status filter to view all, pending, or completed tasks.
 
 ## 8. Testing
 
-The following application workflows were manually exercised during development:
+I manually checked the main task management features during development.
 
-- Creating new tasks.
-- Editing existing tasks.
-- Completing tasks.
-- Deleting tasks.
+The following operations were tested:
+
+- Adding a new task.
+- Editing an existing task.
+- Marking a task as completed.
+- Deleting a task.
 - Refreshing the browser and checking saved tasks.
 - Filtering tasks by status.
-- Validating empty task titles.
-- Checking browser console errors.
+- Checking the validation for an empty task title.
+- Checking the browser console for errors.
 
-Additional edge cases identified during code review include:
+During the code review, some additional cases were also identified for attention:
 
-- Invalid task IDs.
-- Missing task records.
-- Invalid task information.
-- Backend API failures.
-- MongoDB connection failures.
-- Removing an existing due date.
-- Malformed API requests.
+- Entering an invalid task ID.
+- Requesting a task that does not exist.
+- Sending incomplete or invalid task information.
+- Handling backend or database connection failures.
+- Clearing an existing due date.
+- Sending malformed API requests.
 
-**Testing note:** The project does not currently include a dedicated automated backend test suite. The MongoDB Atlas connection was successfully established during final verification. Task data is stored in MongoDB and retrieved by the application.
+These additional cases were identified during review and should not be considered passed tests unless they are tested separately.
 
-## 9. AI-Assisted Development Experience – Code0
+**Database note:** Task storage and retrieval depend on a successful MongoDB connection. A working Atlas connection should be confirmed by creating a task and checking that it is still available after refreshing the application.
 
-Code0 was used as an AI-assisted development and code review tool during the development of TaskFlow.
+## 9. Use of Code0 During Development
 
-The following activities were performed with its assistance:
+I used Code0 to review the TaskFlow project and get suggestions about areas that could be improved.
 
-1. **Project Understanding:** Reviewed the existing project structure and understood how React, Express, Node.js, Mongoose, and MongoDB work together.
+I mainly used it for the following activities:
 
-2. **Backend Code Review:** Reviewed REST API endpoints, CRUD operations, request validation, and error handling.
+1. **Understanding the project:** Reviewing the folder structure and understanding how the frontend, backend, and database work together.
+2. **Backend review:** Checking the API routes, task operations, input validation, and error handling.
+3. **Database review:** Reviewing the MongoDB connection setup, Mongoose model, and environment configuration.
+4. **Frontend review:** Checking the dashboard, API communication, task actions, and filtering features.
+5. **Testing suggestions:** Getting ideas for additional test cases and possible edge cases.
+6. **README review:** Checking the project documentation and setup instructions.
 
-3. **Database Review:** Examined MongoDB connection configuration, Mongoose schema, database operations, and environment variable protection.
+Code0 was used for suggestions and code review. I reviewed its recommendations rather than automatically applying them.
 
-4. **Frontend Code Review:** Reviewed React components, dashboard functionality, API integration, task management, and filtering.
-
-5. **Testing and Documentation:** Prepared additional testing scenarios, identified possible edge cases, and reviewed the README for accuracy.
-
-Code0's suggestions were treated as recommendations and were not automatically applied. The developer reviewed the suggestions and independently tested the application workflows.
-
-## 10. Screenshots
+## 10. Application Screenshots
 
 ### TaskFlow Dashboard
 
@@ -226,23 +232,23 @@ Code0's suggestions were treated as recommendations and were not automatically a
 
 ![TaskFlow Additional View](screenshots/Screenshot%202026-12-25%20155544.png)
 
-## 11. Future Improvements
+## 11. Possible Improvements
 
-The following features can be added in future versions:
+There are a few features I would like to add in future versions:
 
-- User authentication and authorization.
-- User-specific task management.
+- User registration and login.
+- Separate task lists for different users.
 - Task reminders and notifications.
-- Improved dashboard analytics.
-- Search and sorting functionality.
-- Deployment for online access.
+- Search and sorting options.
+- More dashboard statistics.
+- Online deployment so users can access the application without running it locally.
 
 ## 12. Conclusion
 
-TaskFlow demonstrates the implementation of a full-stack task management application using the MERN stack. It provides essential task management functionality through a simple dashboard, REST API integration, and MongoDB database storage.
+Building TaskFlow gave me an opportunity to work with the different parts of a MERN stack application. I worked on the React dashboard, backend APIs, database integration, and the main task management operations.
 
-The project helped demonstrate practical knowledge of frontend development, backend API development, database integration, and application testing.
+The project helped me understand how the frontend communicates with the backend and how information is stored and retrieved from a database.
 
 ---
 
-**Developed as part of the Software Developer Intern Technical Assessment at Frigga Cloud Labs.**
+**Project developed as part of the Software Developer Intern Technical Assessment at Frigga Cloud Labs.**
